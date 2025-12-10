@@ -1,0 +1,1723 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Servers Explained | NGINX, Kubernetes & Event Loop</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="bg-animation">
+        <div class="particles" id="particles"></div>
+        <div class="grid-overlay"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-brand">
+            <div class="logo-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+                </svg>
+            </div>
+            <span>ServerFlow</span>
+        </div>
+        <div class="nav-links">
+            <a href="#hero" class="nav-link active">Home</a>
+            <a href="#webserver" class="nav-link">Web Server</a>
+            <a href="#nginx" class="nav-link">NGINX</a>
+            <a href="#eventloop" class="nav-link">Event Loop</a>
+            <a href="#kubernetes" class="nav-link">Kubernetes</a>
+        </div>
+        <div class="nav-indicator"></div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero-section">
+        <div class="hero-content">
+            <div class="hero-badge">
+                <span class="pulse"></span>
+                <span>Learn Infrastructure</span>
+            </div>
+            <h1 class="hero-title">
+                <span class="gradient-text">Understanding</span>
+                <br>
+                <span class="typewriter" id="typewriter"></span>
+            </h1>
+            <p class="hero-description">
+                A visual journey through web servers, NGINX, event loops, and Kubernetes.
+                Interactive animations to help you understand how the internet works.
+            </p>
+            <div class="hero-buttons">
+                <a href="#webserver" class="btn btn-primary">
+                    <span>Start Learning</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M5 12h14M12 5l7 7-7 7"/>
+                    </svg>
+                </a>
+                <a href="#nginx" class="btn btn-secondary">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polygon points="5 3 19 12 5 21 5 3"/>
+                    </svg>
+                    <span>Watch Demo</span>
+                </a>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="server-animation">
+                <div class="server-rack">
+                    <div class="server-unit" style="--delay: 0s">
+                        <div class="server-lights">
+                            <span class="light green blink"></span>
+                            <span class="light green"></span>
+                            <span class="light yellow blink" style="--blink-delay: 0.5s"></span>
+                        </div>
+                        <div class="server-slots">
+                            <span></span><span></span><span></span><span></span>
+                        </div>
+                    </div>
+                    <div class="server-unit" style="--delay: 0.2s">
+                        <div class="server-lights">
+                            <span class="light green"></span>
+                            <span class="light green blink" style="--blink-delay: 0.3s"></span>
+                            <span class="light green"></span>
+                        </div>
+                        <div class="server-slots">
+                            <span></span><span></span><span></span><span></span>
+                        </div>
+                    </div>
+                    <div class="server-unit" style="--delay: 0.4s">
+                        <div class="server-lights">
+                            <span class="light green blink" style="--blink-delay: 0.7s"></span>
+                            <span class="light yellow"></span>
+                            <span class="light green"></span>
+                        </div>
+                        <div class="server-slots">
+                            <span></span><span></span><span></span><span></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="connection-lines">
+                    <svg viewBox="0 0 200 150" class="lines-svg">
+                        <path class="data-line" d="M100,10 Q50,50 100,75 Q150,100 100,140" />
+                        <circle class="data-packet" r="4">
+                            <animateMotion dur="2s" repeatCount="indefinite" path="M100,10 Q50,50 100,75 Q150,100 100,140" />
+                        </circle>
+                    </svg>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <span>Scroll to explore</span>
+            <div class="mouse">
+                <div class="wheel"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Web Server Section -->
+    <section id="webserver" class="section">
+        <div class="section-header">
+            <span class="section-number">01</span>
+            <h2 class="section-title">What is a Web Server?</h2>
+            <p class="section-subtitle">The foundation of the internet</p>
+        </div>
+
+        <div class="content-grid">
+            <div class="explanation-card">
+                <div class="card-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
+                        <line x1="8" y1="21" x2="16" y2="21"/>
+                        <line x1="12" y1="17" x2="12" y2="21"/>
+                    </svg>
+                </div>
+                <h3>Simple Definition</h3>
+                <p>A web server is a computer program that <strong>stores, processes, and delivers</strong> web pages to users. Think of it as a waiter in a restaurant!</p>
+            </div>
+
+            <div class="explanation-card">
+                <div class="card-icon blue">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+                    </svg>
+                </div>
+                <h3>How It Works</h3>
+                <p>When you type a URL, your browser sends a <strong>request</strong>. The web server finds the files and sends back a <strong>response</strong>.</p>
+            </div>
+
+            <div class="explanation-card">
+                <div class="card-icon purple">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"/>
+                        <line x1="2" y1="12" x2="22" y2="12"/>
+                        <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+                    </svg>
+                </div>
+                <h3>Real Examples</h3>
+                <p>Amazon, Netflix, Google - all use web servers to serve <strong>billions</strong> of requests every day!</p>
+            </div>
+        </div>
+
+        <!-- Interactive Request-Response Animation -->
+        <div class="interactive-demo">
+            <h3 class="demo-title">
+                <span class="icon">🎮</span>
+                Interactive Demo: HTTP Request-Response
+            </h3>
+            <div class="request-response-animation">
+                <div class="browser-box">
+                    <div class="box-header">
+                        <div class="traffic-lights">
+                            <span class="red"></span>
+                            <span class="yellow"></span>
+                            <span class="green"></span>
+                        </div>
+                        <span class="box-title">Your Browser</span>
+                    </div>
+                    <div class="box-content">
+                        <div class="url-bar">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="11" cy="11" r="8"/>
+                                <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                            </svg>
+                            <span id="urlText">www.example.com</span>
+                        </div>
+                        <div class="browser-display" id="browserDisplay">
+                            <div class="loading-placeholder">
+                                <div class="skeleton"></div>
+                                <div class="skeleton short"></div>
+                                <div class="skeleton"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="connection-area">
+                    <div class="request-packet" id="requestPacket">
+                        <span>GET /index.html</span>
+                    </div>
+                    <div class="response-packet" id="responsePacket">
+                        <span>200 OK + HTML</span>
+                    </div>
+                    <svg class="connection-svg" viewBox="0 0 300 100">
+                        <path class="connection-path" d="M 0,50 Q 150,20 300,50" fill="none" stroke="url(#gradient1)" stroke-width="2" stroke-dasharray="8,4"/>
+                        <path class="connection-path reverse" d="M 300,50 Q 150,80 0,50" fill="none" stroke="url(#gradient2)" stroke-width="2" stroke-dasharray="8,4"/>
+                        <defs>
+                            <linearGradient id="gradient1" x1="0%" y1="0%" x2="100%" y2="0%">
+                                <stop offset="0%" style="stop-color:#00ff88"/>
+                                <stop offset="100%" style="stop-color:#00d4ff"/>
+                            </linearGradient>
+                            <linearGradient id="gradient2" x1="100%" y1="0%" x2="0%" y2="0%">
+                                <stop offset="0%" style="stop-color:#ff6b6b"/>
+                                <stop offset="100%" style="stop-color:#ffd93d"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+
+                <div class="server-box">
+                    <div class="box-header">
+                        <div class="status-indicator online"></div>
+                        <span class="box-title">Web Server</span>
+                    </div>
+                    <div class="box-content">
+                        <div class="server-visual">
+                            <div class="server-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="2" y="2" width="20" height="8" rx="2" ry="2"/>
+                                    <rect x="2" y="14" width="20" height="8" rx="2" ry="2"/>
+                                    <line x1="6" y1="6" x2="6.01" y2="6"/>
+                                    <line x1="6" y1="18" x2="6.01" y2="18"/>
+                                </svg>
+                            </div>
+                            <div class="server-status" id="serverStatus">
+                                Waiting for requests...
+                            </div>
+                            <div class="file-system">
+                                <div class="file">📄 index.html</div>
+                                <div class="file">🎨 styles.css</div>
+                                <div class="file">⚡ script.js</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <button class="demo-button" id="startDemo">
+                <span>Send Request</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polygon points="5 3 19 12 5 21 5 3"/>
+                </svg>
+            </button>
+        </div>
+
+        <!-- HTTP Methods -->
+        <div class="http-methods">
+            <h3>HTTP Methods Explained</h3>
+            <div class="methods-grid">
+                <div class="method-card get">
+                    <span class="method-badge">GET</span>
+                    <p>Retrieve data from server</p>
+                    <code>GET /api/users</code>
+                </div>
+                <div class="method-card post">
+                    <span class="method-badge">POST</span>
+                    <p>Send data to server</p>
+                    <code>POST /api/login</code>
+                </div>
+                <div class="method-card put">
+                    <span class="method-badge">PUT</span>
+                    <p>Update existing data</p>
+                    <code>PUT /api/user/1</code>
+                </div>
+                <div class="method-card delete">
+                    <span class="method-badge">DELETE</span>
+                    <p>Remove data from server</p>
+                    <code>DELETE /api/user/1</code>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NGINX Section -->
+    <section id="nginx" class="section nginx-section">
+        <div class="section-header">
+            <span class="section-number">02</span>
+            <h2 class="section-title">NGINX - The Speed Demon</h2>
+            <p class="section-subtitle">High-performance web server & reverse proxy</p>
+        </div>
+
+        <div class="nginx-intro">
+            <div class="nginx-logo-container">
+                <div class="nginx-logo">
+                    <svg viewBox="0 0 100 100" class="nginx-svg">
+                        <polygon points="50,5 95,27.5 95,72.5 50,95 5,72.5 5,27.5" fill="none" stroke="#00aa4e" stroke-width="3"/>
+                        <text x="50" y="58" text-anchor="middle" fill="#00aa4e" font-size="24" font-weight="bold">N</text>
+                    </svg>
+                </div>
+                <div class="nginx-stats">
+                    <div class="stat">
+                        <span class="stat-value" data-count="500">0</span>
+                        <span class="stat-suffix">M+</span>
+                        <span class="stat-label">Websites Powered</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-value" data-count="34">0</span>
+                        <span class="stat-suffix">%</span>
+                        <span class="stat-label">Web Market Share</span>
+                    </div>
+                </div>
+            </div>
+            <div class="nginx-description">
+                <h3>Why NGINX?</h3>
+                <p>NGINX (pronounced "Engine-X") was created to solve the <strong>C10K problem</strong> - handling 10,000+ concurrent connections efficiently.</p>
+                <div class="feature-list">
+                    <div class="feature">
+                        <span class="feature-icon">⚡</span>
+                        <span>Event-driven architecture</span>
+                    </div>
+                    <div class="feature">
+                        <span class="feature-icon">🧠</span>
+                        <span>Low memory footprint</span>
+                    </div>
+                    <div class="feature">
+                        <span class="feature-icon">🔄</span>
+                        <span>Reverse proxy & load balancing</span>
+                    </div>
+                    <div class="feature">
+                        <span class="feature-icon">🔒</span>
+                        <span>SSL/TLS termination</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- NGINX vs Apache Comparison -->
+        <div class="comparison-section">
+            <h3 class="comparison-title">NGINX vs Apache: The Battle</h3>
+            <div class="comparison-animation">
+                <div class="comparison-side nginx-side">
+                    <h4>NGINX (Event-Driven)</h4>
+                    <div class="waiter-animation nginx-waiter">
+                        <div class="restaurant">
+                            <div class="waiter">👨‍🍳</div>
+                            <div class="tables-container">
+                                <div class="table" data-table="1">🍽️</div>
+                                <div class="table" data-table="2">🍽️</div>
+                                <div class="table" data-table="3">🍽️</div>
+                                <div class="table" data-table="4">🍽️</div>
+                                <div class="table" data-table="5">🍽️</div>
+                                <div class="table" data-table="6">🍽️</div>
+                            </div>
+                        </div>
+                        <div class="waiter-info">
+                            <span class="label">1 Waiter serves ALL tables</span>
+                            <span class="memory">Memory: <strong class="green">~50MB</strong></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="vs-divider">VS</div>
+                <div class="comparison-side apache-side">
+                    <h4>Apache (Process-Based)</h4>
+                    <div class="waiter-animation apache-waiter">
+                        <div class="restaurant">
+                            <div class="waiters-row">
+                                <div class="waiter">👨‍🍳</div>
+                                <div class="waiter">👨‍🍳</div>
+                                <div class="waiter">👨‍🍳</div>
+                                <div class="waiter">👨‍🍳</div>
+                                <div class="waiter">👨‍🍳</div>
+                                <div class="waiter">👨‍🍳</div>
+                            </div>
+                            <div class="tables-container">
+                                <div class="table">🍽️</div>
+                                <div class="table">🍽️</div>
+                                <div class="table">🍽️</div>
+                                <div class="table">🍽️</div>
+                                <div class="table">🍽️</div>
+                                <div class="table">🍽️</div>
+                            </div>
+                        </div>
+                        <div class="waiter-info">
+                            <span class="label">1 Waiter per table</span>
+                            <span class="memory">Memory: <strong class="red">~1000MB</strong></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Performance Chart -->
+        <div class="performance-chart">
+            <h3>Performance Comparison</h3>
+            <div class="chart-container">
+                <div class="chart-bar">
+                    <div class="bar-label">NGINX</div>
+                    <div class="bar-track">
+                        <div class="bar-fill nginx-bar" style="--target-width: 95%">
+                            <span class="bar-value">50,000 req/s</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="chart-bar">
+                    <div class="bar-label">Apache</div>
+                    <div class="bar-track">
+                        <div class="bar-fill apache-bar" style="--target-width: 50%">
+                            <span class="bar-value">25,000 req/s</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="chart-bar">
+                    <div class="bar-label">IIS</div>
+                    <div class="bar-track">
+                        <div class="bar-fill iis-bar" style="--target-width: 45%">
+                            <span class="bar-value">22,000 req/s</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Load Balancer Section -->
+        <div class="load-balancer-section">
+            <h3>⚖️ Load Balancing Explained</h3>
+            <p class="lb-intro">Load balancing distributes incoming traffic across multiple servers to ensure no single server is overwhelmed.</p>
+
+            <div class="lb-demo-container">
+                <div class="lb-incoming">
+                    <h4>Incoming Requests</h4>
+                    <div class="request-source" id="requestSource">
+                        <div class="user-requests">
+                            <div class="user-icon" data-user="1">👤</div>
+                            <div class="user-icon" data-user="2">👤</div>
+                            <div class="user-icon" data-user="3">👤</div>
+                            <div class="user-icon" data-user="4">👤</div>
+                            <div class="user-icon" data-user="5">👤</div>
+                        </div>
+                        <div class="request-counter">
+                            <span id="totalRequests">0</span> requests/sec
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lb-balancer">
+                    <h4>Load Balancer (NGINX)</h4>
+                    <div class="balancer-visual" id="balancerVisual">
+                        <div class="lb-icon">
+                            <svg viewBox="0 0 100 100">
+                                <circle cx="50" cy="50" r="40" fill="none" stroke="#00aa4e" stroke-width="4"/>
+                                <text x="50" y="45" text-anchor="middle" fill="#00aa4e" font-size="12" font-weight="bold">NGINX</text>
+                                <text x="50" y="60" text-anchor="middle" fill="#00aa4e" font-size="10">LB</text>
+                            </svg>
+                        </div>
+                        <div class="lb-algorithm">
+                            <span>Algorithm:</span>
+                            <select id="lbAlgorithm">
+                                <option value="round-robin">Round Robin</option>
+                                <option value="least-connections">Least Connections</option>
+                                <option value="ip-hash">IP Hash</option>
+                                <option value="weighted">Weighted</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lb-servers">
+                    <h4>Backend Servers</h4>
+                    <div class="servers-grid" id="serversGrid">
+                        <div class="backend-server" data-server="1" data-weight="3">
+                            <div class="server-header">
+                                <span class="server-status online"></span>
+                                <span class="server-name">Server 1</span>
+                                <span class="server-weight">w:3</span>
+                            </div>
+                            <div class="server-load">
+                                <div class="load-bar">
+                                    <div class="load-fill" id="server1Load"></div>
+                                </div>
+                                <span class="load-value"><span id="server1Conn">0</span> conn</span>
+                            </div>
+                            <div class="server-requests" id="server1Requests"></div>
+                        </div>
+                        <div class="backend-server" data-server="2" data-weight="2">
+                            <div class="server-header">
+                                <span class="server-status online"></span>
+                                <span class="server-name">Server 2</span>
+                                <span class="server-weight">w:2</span>
+                            </div>
+                            <div class="server-load">
+                                <div class="load-bar">
+                                    <div class="load-fill" id="server2Load"></div>
+                                </div>
+                                <span class="load-value"><span id="server2Conn">0</span> conn</span>
+                            </div>
+                            <div class="server-requests" id="server2Requests"></div>
+                        </div>
+                        <div class="backend-server" data-server="3" data-weight="1">
+                            <div class="server-header">
+                                <span class="server-status online"></span>
+                                <span class="server-name">Server 3</span>
+                                <span class="server-weight">w:1</span>
+                            </div>
+                            <div class="server-load">
+                                <div class="load-bar">
+                                    <div class="load-fill" id="server3Load"></div>
+                                </div>
+                                <span class="load-value"><span id="server3Conn">0</span> conn</span>
+                            </div>
+                            <div class="server-requests" id="server3Requests"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lb-controls">
+                <button class="demo-button" id="startLB">
+                    <span>▶️ Start Load Balancer Demo</span>
+                </button>
+                <button class="demo-button secondary" id="sendBurstLB">
+                    <span>💥 Send Traffic Burst</span>
+                </button>
+                <button class="demo-button secondary" id="resetLB">
+                    <span>🔄 Reset</span>
+                </button>
+            </div>
+
+            <!-- LB Algorithms Explained -->
+            <div class="lb-algorithms-grid">
+                <div class="algorithm-card" data-algo="round-robin">
+                    <div class="algo-header">
+                        <span class="algo-icon">🔄</span>
+                        <h5>Round Robin</h5>
+                    </div>
+                    <p>Requests distributed equally in circular order. Simple and effective for similar servers.</p>
+                    <div class="algo-example">
+                        <span>Request 1 → Server A</span>
+                        <span>Request 2 → Server B</span>
+                        <span>Request 3 → Server C</span>
+                        <span>Request 4 → Server A</span>
+                    </div>
+                    <div class="algo-use-case">
+                        <strong>Use:</strong> Servers with equal capacity
+                    </div>
+                </div>
+
+                <div class="algorithm-card" data-algo="least-connections">
+                    <div class="algo-header">
+                        <span class="algo-icon">📊</span>
+                        <h5>Least Connections</h5>
+                    </div>
+                    <p>Routes to server with fewest active connections. Best for varying request durations.</p>
+                    <div class="algo-example">
+                        <span>Server A: 10 conn → Skip</span>
+                        <span>Server B: 5 conn → Skip</span>
+                        <span>Server C: 2 conn → ✓ Selected</span>
+                    </div>
+                    <div class="algo-use-case">
+                        <strong>Use:</strong> Long-running requests
+                    </div>
+                </div>
+
+                <div class="algorithm-card" data-algo="ip-hash">
+                    <div class="algo-header">
+                        <span class="algo-icon">🔢</span>
+                        <h5>IP Hash</h5>
+                    </div>
+                    <p>Same client IP always routes to same server. Essential for session persistence.</p>
+                    <div class="algo-example">
+                        <span>IP 192.168.1.1 → Always Server A</span>
+                        <span>IP 192.168.1.2 → Always Server B</span>
+                        <span>IP 192.168.1.3 → Always Server C</span>
+                    </div>
+                    <div class="algo-use-case">
+                        <strong>Use:</strong> Shopping carts, sessions
+                    </div>
+                </div>
+
+                <div class="algorithm-card" data-algo="weighted">
+                    <div class="algo-header">
+                        <span class="algo-icon">⚖️</span>
+                        <h5>Weighted Round Robin</h5>
+                    </div>
+                    <p>Powerful servers get more traffic based on assigned weights.</p>
+                    <div class="algo-example">
+                        <span>Server A (w:5) → 50% traffic</span>
+                        <span>Server B (w:3) → 30% traffic</span>
+                        <span>Server C (w:2) → 20% traffic</span>
+                    </div>
+                    <div class="algo-use-case">
+                        <strong>Use:</strong> Mixed server capacities
+                    </div>
+                </div>
+            </div>
+
+            <!-- Real World Example -->
+            <div class="lb-real-example">
+                <h4>🛒 Real Example: Black Friday on Amazon</h4>
+                <div class="real-scenario">
+                    <div class="scenario-visual">
+                        <div class="scenario-before">
+                            <h5>Without Load Balancer</h5>
+                            <div class="scenario-diagram">
+                                <div class="millions-users">👤👤👤👤👤<br>1M users</div>
+                                <div class="arrow-down">↓</div>
+                                <div class="single-server crashed">
+                                    <span>💥</span>
+                                    <span>CRASHED!</span>
+                                </div>
+                            </div>
+                            <p class="scenario-result bad">Server overloaded. Site down. Millions lost!</p>
+                        </div>
+                        <div class="scenario-after">
+                            <h5>With NGINX Load Balancer</h5>
+                            <div class="scenario-diagram">
+                                <div class="millions-users">👤👤👤👤👤<br>1M users</div>
+                                <div class="arrow-down">↓</div>
+                                <div class="nginx-lb">NGINX LB</div>
+                                <div class="arrow-split">↙ ↓ ↘</div>
+                                <div class="multi-servers">
+                                    <span class="healthy">Server 1 ✓</span>
+                                    <span class="healthy">Server 2 ✓</span>
+                                    <span class="healthy">Server 3 ✓</span>
+                                </div>
+                            </div>
+                            <p class="scenario-result good">Traffic distributed. All servers healthy!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- NGINX Config Example -->
+            <div class="lb-config-example">
+                <h4>📝 NGINX Load Balancer Configuration</h4>
+                <div class="config-code">
+                    <pre><code><span class="comment"># NGINX Load Balancer Configuration</span>
+<span class="keyword">upstream</span> backend_servers {
+    <span class="comment"># Least connections algorithm</span>
+    <span class="function">least_conn</span>;
+
+    <span class="comment"># Backend servers with weights</span>
+    <span class="keyword">server</span> <span class="string">192.168.1.10:3000</span> weight=<span class="number">5</span>;  <span class="comment"># Powerful server</span>
+    <span class="keyword">server</span> <span class="string">192.168.1.11:3000</span> weight=<span class="number">3</span>;  <span class="comment"># Medium server</span>
+    <span class="keyword">server</span> <span class="string">192.168.1.12:3000</span> weight=<span class="number">2</span>;  <span class="comment"># Basic server</span>
+
+    <span class="comment"># Backup server (only if others fail)</span>
+    <span class="keyword">server</span> <span class="string">192.168.1.13:3000</span> backup;
+
+    <span class="comment"># Keep connections alive for performance</span>
+    <span class="function">keepalive</span> <span class="number">32</span>;
+}
+
+<span class="keyword">server</span> {
+    <span class="function">listen</span> <span class="number">80</span>;
+    <span class="function">server_name</span> <span class="string">www.amazon.com</span>;
+
+    <span class="keyword">location</span> / {
+        <span class="function">proxy_pass</span> <span class="string">http://backend_servers</span>;
+        <span class="function">proxy_http_version</span> <span class="number">1.1</span>;
+        <span class="function">proxy_set_header</span> Host <span class="variable">$host</span>;
+        <span class="function">proxy_set_header</span> X-Real-IP <span class="variable">$remote_addr</span>;
+    }
+}</code></pre>
+                </div>
+            </div>
+        </div>
+
+        <!-- NGINX Use Cases -->
+        <div class="use-cases">
+            <h3>Companies Using NGINX</h3>
+            <div class="companies-carousel">
+                <div class="company-card">
+                    <div class="company-logo netflix">N</div>
+                    <span>Netflix</span>
+                    <p>200M+ users streaming</p>
+                </div>
+                <div class="company-card">
+                    <div class="company-logo airbnb">A</div>
+                    <span>Airbnb</span>
+                    <p>Millions of bookings</p>
+                </div>
+                <div class="company-card">
+                    <div class="company-logo dropbox">D</div>
+                    <span>Dropbox</span>
+                    <p>File serving at scale</p>
+                </div>
+                <div class="company-card">
+                    <div class="company-logo github">G</div>
+                    <span>GitHub</span>
+                    <p>Code hosting worldwide</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Event Loop Section -->
+    <section id="eventloop" class="section eventloop-section">
+        <div class="section-header">
+            <span class="section-number">03</span>
+            <h2 class="section-title">The Event Loop</h2>
+            <p class="section-subtitle">The secret behind non-blocking I/O</p>
+        </div>
+
+        <!-- Chef Analogy -->
+        <div class="analogy-container">
+            <h3>🍳 The Chef Analogy</h3>
+            <div class="analogy-comparison">
+                <div class="analogy-side blocking">
+                    <h4>❌ Blocking Chef</h4>
+                    <div class="chef-demo" id="blockingChef">
+                        <div class="chef">👨‍🍳</div>
+                        <div class="cooking-stations">
+                            <div class="station" data-task="boil">
+                                <span class="station-icon">🍲</span>
+                                <span class="station-label">Boiling Water</span>
+                                <div class="progress-ring">
+                                    <svg viewBox="0 0 36 36">
+                                        <path class="progress-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+                                        <path class="progress-fill" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+                                    </svg>
+                                </div>
+                            </div>
+                            <div class="station waiting" data-task="chop">
+                                <span class="station-icon">🥬</span>
+                                <span class="station-label">Chopping Veggies</span>
+                            </div>
+                            <div class="station waiting" data-task="sauce">
+                                <span class="station-icon">🥫</span>
+                                <span class="station-label">Making Sauce</span>
+                            </div>
+                        </div>
+                        <div class="status-text">Standing and watching water... 😴</div>
+                    </div>
+                </div>
+                <div class="analogy-side nonblocking">
+                    <h4>✅ Event-Driven Chef</h4>
+                    <div class="chef-demo" id="eventChef">
+                        <div class="chef active">👨‍🍳</div>
+                        <div class="cooking-stations">
+                            <div class="station active" data-task="boil">
+                                <span class="station-icon">🍲</span>
+                                <span class="station-label">Water (Timer Set)</span>
+                                <div class="timer-badge">⏰</div>
+                            </div>
+                            <div class="station active" data-task="chop">
+                                <span class="station-icon">🥬</span>
+                                <span class="station-label">Chopping NOW</span>
+                            </div>
+                            <div class="station active" data-task="sauce">
+                                <span class="station-icon">🥫</span>
+                                <span class="station-label">Sauce Simmering</span>
+                                <div class="timer-badge">⏰</div>
+                            </div>
+                        </div>
+                        <div class="status-text">Doing multiple tasks efficiently! 💪</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Event Loop Visualization -->
+        <div class="eventloop-visualization">
+            <h3>🔄 Event Loop in Action</h3>
+            <div class="eventloop-diagram">
+                <div class="event-queue">
+                    <h4>Event Queue</h4>
+                    <div class="queue-items" id="eventQueue">
+                        <div class="queue-item" data-type="connection">New Connection</div>
+                        <div class="queue-item" data-type="data">Data Received</div>
+                        <div class="queue-item" data-type="file">File Ready</div>
+                    </div>
+                </div>
+
+                <div class="event-processor">
+                    <div class="processor-circle">
+                        <div class="processor-inner">
+                            <svg viewBox="0 0 100 100" class="loop-svg">
+                                <circle cx="50" cy="50" r="45" fill="none" stroke="#333" stroke-width="2"/>
+                                <circle cx="50" cy="50" r="45" fill="none" stroke="url(#loopGradient)" stroke-width="4" stroke-dasharray="70 213" class="rotating-arc"/>
+                                <defs>
+                                    <linearGradient id="loopGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" style="stop-color:#00ff88"/>
+                                        <stop offset="100%" style="stop-color:#00d4ff"/>
+                                    </linearGradient>
+                                </defs>
+                            </svg>
+                            <span class="processor-text">Event<br>Loop</span>
+                        </div>
+                    </div>
+                    <div class="current-event" id="currentEvent">
+                        Processing...
+                    </div>
+                </div>
+
+                <div class="event-handlers">
+                    <h4>Handlers</h4>
+                    <div class="handler" data-handler="connection">
+                        <span class="handler-icon">🔌</span>
+                        <span>Connection Handler</span>
+                    </div>
+                    <div class="handler" data-handler="data">
+                        <span class="handler-icon">📨</span>
+                        <span>Data Handler</span>
+                    </div>
+                    <div class="handler" data-handler="file">
+                        <span class="handler-icon">📄</span>
+                        <span>File Handler</span>
+                    </div>
+                </div>
+            </div>
+            <button class="demo-button" id="runEventLoop">
+                <span>Run Event Loop Demo</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polygon points="5 3 19 12 5 21 5 3"/>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Code Comparison -->
+        <div class="code-comparison">
+            <h3>💻 Code: Blocking vs Non-Blocking</h3>
+            <div class="code-tabs">
+                <button class="code-tab active" data-tab="blocking">Blocking Code</button>
+                <button class="code-tab" data-tab="nonblocking">Non-Blocking Code</button>
+            </div>
+            <div class="code-panels">
+                <div class="code-panel active" id="blocking-panel">
+                    <pre><code class="language-javascript"><span class="comment">// ❌ BLOCKING - Bad for servers!</span>
+<span class="keyword">function</span> <span class="function">handleRequest</span>() {
+    <span class="comment">// CPU WAITS here for 50ms!</span>
+    <span class="keyword">let</span> data = <span class="function">readFileSync</span>(<span class="string">'/index.html'</span>);
+
+    <span class="comment">// Still waiting...</span>
+    <span class="keyword">let</span> users = <span class="function">queryDatabaseSync</span>(<span class="string">'SELECT *'</span>);
+
+    <span class="comment">// Other requests are BLOCKED!</span>
+    <span class="function">sendResponse</span>(data + users);
+}
+
+<span class="comment">// Timeline for 3 requests:</span>
+<span class="comment">// Req 1: ████████████ 60ms</span>
+<span class="comment">// Req 2:             ████████████ 120ms</span>
+<span class="comment">// Req 3:                         ████████████ 180ms</span>
+<span class="comment">// Total: 180ms 😢</span></code></pre>
+                </div>
+                <div class="code-panel" id="nonblocking-panel">
+                    <pre><code class="language-javascript"><span class="comment">// ✅ NON-BLOCKING - Perfect for servers!</span>
+<span class="keyword">function</span> <span class="function">handleRequest</span>() {
+    <span class="comment">// Returns IMMEDIATELY!</span>
+    <span class="function">readFileAsync</span>(<span class="string">'/index.html'</span>, (data) => {
+
+        <span class="comment">// Callback runs when file is ready</span>
+        <span class="function">queryDatabaseAsync</span>(<span class="string">'SELECT *'</span>, (users) => {
+
+            <span class="comment">// Callback runs when DB responds</span>
+            <span class="function">sendResponse</span>(data + users);
+        });
+    });
+    <span class="comment">// Ready for next request NOW!</span>
+}
+
+<span class="comment">// Timeline for 3 requests (parallel!):</span>
+<span class="comment">// Req 1: ════════════ 60ms</span>
+<span class="comment">// Req 2: ════════════ 60ms (same time!)</span>
+<span class="comment">// Req 3: ════════════ 60ms (same time!)</span>
+<span class="comment">// Total: 60ms 🎉</span></code></pre>
+                </div>
+            </div>
+        </div>
+
+        <!-- Event Handlers Deep Dive -->
+        <div class="event-handlers-detail">
+            <h3>🎯 Event Handlers Explained with Real Examples</h3>
+            <p class="handlers-intro">Event handlers are functions that execute when specific events occur. Here's how they work in real-world scenarios:</p>
+
+            <div class="handlers-grid">
+                <!-- Connection Handler -->
+                <div class="handler-card" data-handler="connection">
+                    <div class="handler-header">
+                        <div class="handler-icon-large">🔌</div>
+                        <h4>Connection Handler</h4>
+                        <span class="handler-badge">EVENT_CONNECT</span>
+                    </div>
+                    <div class="handler-body">
+                        <p class="handler-desc">Triggered when a new client connects to the server</p>
+                        <div class="real-example">
+                            <span class="example-label">📱 Real Example: WhatsApp Web</span>
+                            <div class="example-scenario">
+                                <div class="scenario-step">
+                                    <span class="step-num">1</span>
+                                    <span>User opens WhatsApp Web in browser</span>
+                                </div>
+                                <div class="scenario-step">
+                                    <span class="step-num">2</span>
+                                    <span>Browser establishes WebSocket connection</span>
+                                </div>
+                                <div class="scenario-step">
+                                    <span class="step-num">3</span>
+                                    <span><strong>Connection Handler fires!</strong></span>
+                                </div>
+                                <div class="scenario-step">
+                                    <span class="step-num">4</span>
+                                    <span>Server authenticates user & syncs messages</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="handler-code">
+                            <pre><code><span class="comment">// Connection Handler Example</span>
+server.<span class="function">on</span>(<span class="string">'connection'</span>, (socket) => {
+    <span class="function">console.log</span>(<span class="string">'New user connected!'</span>);
+
+    <span class="comment">// Authenticate the user</span>
+    <span class="function">authenticateUser</span>(socket);
+
+    <span class="comment">// Add to active connections pool</span>
+    activeConnections.<span class="function">add</span>(socket);
+
+    <span class="comment">// Setup other event listeners</span>
+    socket.<span class="function">on</span>(<span class="string">'message'</span>, handleMessage);
+    socket.<span class="function">on</span>(<span class="string">'disconnect'</span>, handleDisconnect);
+});</code></pre>
+                        </div>
+                    </div>
+                    <div class="handler-stats">
+                        <div class="stat-item">
+                            <span class="stat-label">Trigger</span>
+                            <span class="stat-value">TCP Handshake Complete</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Typical Time</span>
+                            <span class="stat-value">< 1ms</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Data Handler -->
+                <div class="handler-card" data-handler="data">
+                    <div class="handler-header">
+                        <div class="handler-icon-large">📨</div>
+                        <h4>Data/Message Handler</h4>
+                        <span class="handler-badge">EVENT_DATA</span>
+                    </div>
+                    <div class="handler-body">
+                        <p class="handler-desc">Triggered when data is received from a client</p>
+                        <div class="real-example">
+                            <span class="example-label">🛒 Real Example: Amazon Add to Cart</span>
+                            <div class="example-scenario">
+                                <div class="scenario-step">
+                                    <span class="step-num">1</span>
+                                    <span>User clicks "Add to Cart" button</span>
+                                </div>
+                                <div class="scenario-step">
+                                    <span class="step-num">2</span>
+                                    <span>Browser sends POST request with product data</span>
+                                </div>
+                                <div class="scenario-step">
+                                    <span class="step-num">3</span>
+                                    <span><strong>Data Handler fires!</strong></span>
+                                </div>
+                                <div class="scenario-step">
+                                    <span class="step-num">4</span>
+                                    <span>Server updates cart & returns new cart count</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="handler-code">
+                            <pre><code><span class="comment">// Data Handler Example</span>
+server.<span class="function">on</span>(<span class="string">'data'</span>, (request) => {
+    <span class="keyword">const</span> { action, productId } = request.body;
+
+    <span class="keyword">if</span> (action === <span class="string">'ADD_TO_CART'</span>) {
+        <span class="comment">// Update database (non-blocking!)</span>
+        <span class="function">updateCartAsync</span>(userId, productId)
+            .<span class="function">then</span>((cart) => {
+                <span class="function">sendResponse</span>({
+                    success: <span class="keyword">true</span>,
+                    cartCount: cart.items.length
+                });
+            });
+    }
+});</code></pre>
+                        </div>
+                    </div>
+                    <div class="handler-stats">
+                        <div class="stat-item">
+                            <span class="stat-label">Trigger</span>
+                            <span class="stat-value">HTTP Request / WebSocket Message</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Typical Time</span>
+                            <span class="stat-value">1-50ms</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- File Handler -->
+                <div class="handler-card" data-handler="file">
+                    <div class="handler-header">
+                        <div class="handler-icon-large">📄</div>
+                        <h4>File Ready Handler</h4>
+                        <span class="handler-badge">EVENT_FILE_READY</span>
+                    </div>
+                    <div class="handler-body">
+                        <p class="handler-desc">Triggered when a file read operation completes</p>
+                        <div class="real-example">
+                            <span class="example-label">🎬 Real Example: Netflix Video Streaming</span>
+                            <div class="example-scenario">
+                                <div class="scenario-step">
+                                    <span class="step-num">1</span>
+                                    <span>User clicks play on a movie</span>
+                                </div>
+                                <div class="scenario-step">
+                                    <span class="step-num">2</span>
+                                    <span>Server starts reading video chunk from disk</span>
+                                </div>
+                                <div class="scenario-step">
+                                    <span class="step-num">3</span>
+                                    <span><strong>File Ready Handler fires!</strong></span>
+                                </div>
+                                <div class="scenario-step">
+                                    <span class="step-num">4</span>
+                                    <span>Video chunk streamed to user's browser</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="handler-code">
+                            <pre><code><span class="comment">// File Ready Handler Example</span>
+<span class="function">readFileAsync</span>(<span class="string">'/videos/movie.mp4'</span>, {
+    start: chunkStart,
+    end: chunkEnd
+}).<span class="function">then</span>((videoChunk) => {
+    <span class="comment">// File is ready! Send to client</span>
+    response.<span class="function">setHeader</span>(<span class="string">'Content-Type'</span>, <span class="string">'video/mp4'</span>);
+    response.<span class="function">send</span>(videoChunk);
+
+    <span class="comment">// Pre-fetch next chunk (smart!)</span>
+    <span class="function">prefetchNextChunk</span>(chunkEnd + 1);
+});</code></pre>
+                        </div>
+                    </div>
+                    <div class="handler-stats">
+                        <div class="stat-item">
+                            <span class="stat-label">Trigger</span>
+                            <span class="stat-value">Disk I/O Complete</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Typical Time</span>
+                            <span class="stat-value">5-100ms</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Database Handler -->
+                <div class="handler-card" data-handler="database">
+                    <div class="handler-header">
+                        <div class="handler-icon-large">🗄️</div>
+                        <h4>Database Response Handler</h4>
+                        <span class="handler-badge">EVENT_DB_READY</span>
+                    </div>
+                    <div class="handler-body">
+                        <p class="handler-desc">Triggered when a database query returns results</p>
+                        <div class="real-example">
+                            <span class="example-label">🔍 Real Example: Google Search</span>
+                            <div class="example-scenario">
+                                <div class="scenario-step">
+                                    <span class="step-num">1</span>
+                                    <span>User types "best restaurants near me"</span>
+                                </div>
+                                <div class="scenario-step">
+                                    <span class="step-num">2</span>
+                                    <span>Server queries multiple databases in parallel</span>
+                                </div>
+                                <div class="scenario-step">
+                                    <span class="step-num">3</span>
+                                    <span><strong>DB Handler fires for each result!</strong></span>
+                                </div>
+                                <div class="scenario-step">
+                                    <span class="step-num">4</span>
+                                    <span>Results merged, ranked, and sent to user</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="handler-code">
+                            <pre><code><span class="comment">// Database Handler Example</span>
+<span class="keyword">async function</span> <span class="function">searchRestaurants</span>(query, location) {
+    <span class="comment">// Fire multiple queries in PARALLEL!</span>
+    <span class="keyword">const</span> [restaurants, reviews, photos] =
+        <span class="keyword">await</span> Promise.<span class="function">all</span>([
+            db.<span class="function">query</span>(<span class="string">'SELECT * FROM restaurants...'</span>),
+            db.<span class="function">query</span>(<span class="string">'SELECT * FROM reviews...'</span>),
+            db.<span class="function">query</span>(<span class="string">'SELECT * FROM photos...'</span>)
+        ]);
+
+    <span class="comment">// All 3 handlers fired, merge results</span>
+    <span class="keyword">return</span> <span class="function">mergeAndRank</span>(restaurants, reviews, photos);
+}</code></pre>
+                        </div>
+                    </div>
+                    <div class="handler-stats">
+                        <div class="stat-item">
+                            <span class="stat-label">Trigger</span>
+                            <span class="stat-value">Query Execution Complete</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Typical Time</span>
+                            <span class="stat-value">10-500ms</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Timer Handler -->
+                <div class="handler-card" data-handler="timer">
+                    <div class="handler-header">
+                        <div class="handler-icon-large">⏰</div>
+                        <h4>Timer/Timeout Handler</h4>
+                        <span class="handler-badge">EVENT_TIMEOUT</span>
+                    </div>
+                    <div class="handler-body">
+                        <p class="handler-desc">Triggered after a specified time delay</p>
+                        <div class="real-example">
+                            <span class="example-label">🔔 Real Example: Uber ETA Updates</span>
+                            <div class="example-scenario">
+                                <div class="scenario-step">
+                                    <span class="step-num">1</span>
+                                    <span>User books an Uber ride</span>
+                                </div>
+                                <div class="scenario-step">
+                                    <span class="step-num">2</span>
+                                    <span>Server sets 5-second interval timer</span>
+                                </div>
+                                <div class="scenario-step">
+                                    <span class="step-num">3</span>
+                                    <span><strong>Timer Handler fires every 5 seconds!</strong></span>
+                                </div>
+                                <div class="scenario-step">
+                                    <span class="step-num">4</span>
+                                    <span>Fresh ETA pushed to user's app</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="handler-code">
+                            <pre><code><span class="comment">// Timer Handler Example</span>
+<span class="keyword">function</span> <span class="function">startETAUpdates</span>(rideId, userSocket) {
+    <span class="keyword">const</span> timer = <span class="function">setInterval</span>(<span class="keyword">async</span> () => {
+        <span class="comment">// Get driver's current location</span>
+        <span class="keyword">const</span> driver = <span class="keyword">await</span> <span class="function">getDriverLocation</span>(rideId);
+
+        <span class="comment">// Calculate new ETA</span>
+        <span class="keyword">const</span> eta = <span class="function">calculateETA</span>(driver, destination);
+
+        <span class="comment">// Push to user</span>
+        userSocket.<span class="function">emit</span>(<span class="string">'eta_update'</span>, { eta, driver });
+    }, <span class="number">5000</span>); <span class="comment">// Every 5 seconds</span>
+
+    <span class="comment">// Clear when ride ends</span>
+    <span class="function">onRideComplete</span>(() => <span class="function">clearInterval</span>(timer));
+}</code></pre>
+                        </div>
+                    </div>
+                    <div class="handler-stats">
+                        <div class="stat-item">
+                            <span class="stat-label">Trigger</span>
+                            <span class="stat-value">Time Elapsed</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Typical Time</span>
+                            <span class="stat-value">Configurable</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Error Handler -->
+                <div class="handler-card" data-handler="error">
+                    <div class="handler-header">
+                        <div class="handler-icon-large">❌</div>
+                        <h4>Error Handler</h4>
+                        <span class="handler-badge">EVENT_ERROR</span>
+                    </div>
+                    <div class="handler-body">
+                        <p class="handler-desc">Triggered when an error occurs during any operation</p>
+                        <div class="real-example">
+                            <span class="example-label">💳 Real Example: Payment Failure</span>
+                            <div class="example-scenario">
+                                <div class="scenario-step">
+                                    <span class="step-num">1</span>
+                                    <span>User clicks "Pay Now" on checkout</span>
+                                </div>
+                                <div class="scenario-step">
+                                    <span class="step-num">2</span>
+                                    <span>Payment gateway times out or declines</span>
+                                </div>
+                                <div class="scenario-step">
+                                    <span class="step-num">3</span>
+                                    <span><strong>Error Handler fires!</strong></span>
+                                </div>
+                                <div class="scenario-step">
+                                    <span class="step-num">4</span>
+                                    <span>User shown friendly error, retry option</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="handler-code">
+                            <pre><code><span class="comment">// Error Handler Example</span>
+<span class="function">processPayment</span>(cardDetails)
+    .<span class="function">then</span>((result) => {
+        <span class="function">sendSuccess</span>(<span class="string">'Payment complete!'</span>);
+    })
+    .<span class="function">catch</span>((error) => {
+        <span class="comment">// Error handler fires!</span>
+        <span class="function">logError</span>(error);
+
+        <span class="keyword">if</span> (error.code === <span class="string">'TIMEOUT'</span>) {
+            <span class="function">sendResponse</span>({
+                error: <span class="string">'Payment timeout. Please retry.'</span>,
+                canRetry: <span class="keyword">true</span>
+            });
+        } <span class="keyword">else if</span> (error.code === <span class="string">'DECLINED'</span>) {
+            <span class="function">sendResponse</span>({
+                error: <span class="string">'Card declined. Try another card.'</span>
+            });
+        }
+    });</code></pre>
+                        </div>
+                    </div>
+                    <div class="handler-stats">
+                        <div class="stat-item">
+                            <span class="stat-label">Trigger</span>
+                            <span class="stat-value">Exception / Rejection</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Typical Time</span>
+                            <span class="stat-value">Immediate</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Live Event Queue Simulation -->
+            <div class="live-queue-simulation">
+                <h4>🎬 Live Event Queue Simulation</h4>
+                <p>Watch how events flow through the event loop in real-time:</p>
+                <div class="simulation-container">
+                    <div class="incoming-events">
+                        <h5>Incoming Events</h5>
+                        <div class="event-stream" id="eventStream">
+                            <!-- Events will be added dynamically -->
+                        </div>
+                    </div>
+                    <div class="event-queue-live">
+                        <h5>Event Queue</h5>
+                        <div class="queue-visual" id="queueVisual">
+                            <div class="queue-empty">Queue Empty</div>
+                        </div>
+                    </div>
+                    <div class="processing-area">
+                        <h5>Processing</h5>
+                        <div class="processor-visual" id="processorVisual">
+                            <div class="processor-idle">Waiting...</div>
+                        </div>
+                    </div>
+                    <div class="completed-events">
+                        <h5>Completed</h5>
+                        <div class="completed-list" id="completedList">
+                            <!-- Completed events will appear here -->
+                        </div>
+                    </div>
+                </div>
+                <div class="simulation-controls">
+                    <button class="demo-button" id="startSimulation">
+                        <span>▶️ Start Simulation</span>
+                    </button>
+                    <button class="demo-button secondary" id="addRandomEvent">
+                        <span>➕ Add Random Event</span>
+                    </button>
+                    <button class="demo-button secondary" id="resetSimulation">
+                        <span>🔄 Reset</span>
+                    </button>
+                </div>
+                <div class="simulation-stats">
+                    <div class="sim-stat">
+                        <span class="sim-label">Events Processed:</span>
+                        <span class="sim-value" id="eventsProcessed">0</span>
+                    </div>
+                    <div class="sim-stat">
+                        <span class="sim-label">Avg Processing Time:</span>
+                        <span class="sim-value" id="avgProcessingTime">0ms</span>
+                    </div>
+                    <div class="sim-stat">
+                        <span class="sim-label">Queue Length:</span>
+                        <span class="sim-value" id="queueLength">0</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Timeline Comparison -->
+        <div class="timeline-comparison">
+            <h3>⏱️ Request Timeline Comparison</h3>
+            <div class="timelines">
+                <div class="timeline blocking-timeline">
+                    <h4>Blocking Model</h4>
+                    <div class="timeline-track">
+                        <div class="request-bar r1" style="--start: 0%; --width: 33%;">
+                            <span>Request 1</span>
+                        </div>
+                        <div class="request-bar r2" style="--start: 33%; --width: 33%;">
+                            <span>Request 2</span>
+                        </div>
+                        <div class="request-bar r3" style="--start: 66%; --width: 33%;">
+                            <span>Request 3</span>
+                        </div>
+                    </div>
+                    <div class="timeline-labels">
+                        <span>0ms</span>
+                        <span>60ms</span>
+                        <span>120ms</span>
+                        <span>180ms</span>
+                    </div>
+                </div>
+                <div class="timeline nonblocking-timeline">
+                    <h4>Event-Driven Model</h4>
+                    <div class="timeline-track">
+                        <div class="request-bar r1 parallel" style="--start: 0%; --width: 33%;">
+                            <span>Request 1</span>
+                        </div>
+                        <div class="request-bar r2 parallel" style="--start: 0%; --width: 33%; top: 35%;">
+                            <span>Request 2</span>
+                        </div>
+                        <div class="request-bar r3 parallel" style="--start: 0%; --width: 33%; top: 70%;">
+                            <span>Request 3</span>
+                        </div>
+                    </div>
+                    <div class="timeline-labels">
+                        <span>0ms</span>
+                        <span>60ms</span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Kubernetes Section -->
+    <section id="kubernetes" class="section kubernetes-section">
+        <div class="section-header">
+            <span class="section-number">04</span>
+            <h2 class="section-title">Kubernetes (K8s)</h2>
+            <p class="section-subtitle">Container orchestration at scale</p>
+        </div>
+
+        <!-- K8s Intro -->
+        <div class="k8s-intro">
+            <div class="k8s-logo-container">
+                <div class="k8s-logo">
+                    <svg viewBox="0 0 100 100" class="k8s-wheel">
+                        <circle cx="50" cy="50" r="45" fill="none" stroke="#326ce5" stroke-width="3"/>
+                        <circle cx="50" cy="50" r="15" fill="#326ce5"/>
+                        <g class="spokes">
+                            <line x1="50" y1="5" x2="50" y2="35" stroke="#326ce5" stroke-width="6"/>
+                            <line x1="50" y1="65" x2="50" y2="95" stroke="#326ce5" stroke-width="6"/>
+                            <line x1="5" y1="50" x2="35" y2="50" stroke="#326ce5" stroke-width="6"/>
+                            <line x1="65" y1="50" x2="95" y2="50" stroke="#326ce5" stroke-width="6"/>
+                            <line x1="18" y1="18" x2="39" y2="39" stroke="#326ce5" stroke-width="6"/>
+                            <line x1="61" y1="61" x2="82" y2="82" stroke="#326ce5" stroke-width="6"/>
+                            <line x1="82" y1="18" x2="61" y2="39" stroke="#326ce5" stroke-width="6"/>
+                            <line x1="39" y1="61" x2="18" y2="82" stroke="#326ce5" stroke-width="6"/>
+                        </g>
+                    </svg>
+                </div>
+            </div>
+            <div class="k8s-description">
+                <h3>What is Kubernetes?</h3>
+                <p>Kubernetes is an <strong>automated system administrator</strong> that manages your containers at scale. It's like having a robot that:</p>
+                <ul class="k8s-benefits">
+                    <li>
+                        <span class="benefit-icon">🔄</span>
+                        <span><strong>Self-heals</strong> - Restarts crashed containers automatically</span>
+                    </li>
+                    <li>
+                        <span class="benefit-icon">📈</span>
+                        <span><strong>Auto-scales</strong> - Adds more containers during high traffic</span>
+                    </li>
+                    <li>
+                        <span class="benefit-icon">⚖️</span>
+                        <span><strong>Load balances</strong> - Distributes traffic evenly</span>
+                    </li>
+                    <li>
+                        <span class="benefit-icon">🚀</span>
+                        <span><strong>Zero-downtime deploys</strong> - Updates without interruption</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- K8s Architecture -->
+        <div class="k8s-architecture">
+            <h3>🏗️ Kubernetes Architecture</h3>
+            <div class="architecture-diagram">
+                <div class="control-plane">
+                    <h4>Control Plane (The Brain)</h4>
+                    <div class="control-components">
+                        <div class="component api-server">
+                            <div class="component-icon">🎯</div>
+                            <span>API Server</span>
+                            <div class="tooltip">Receives all commands</div>
+                        </div>
+                        <div class="component scheduler">
+                            <div class="component-icon">📋</div>
+                            <span>Scheduler</span>
+                            <div class="tooltip">Decides where to run pods</div>
+                        </div>
+                        <div class="component controller">
+                            <div class="component-icon">🔧</div>
+                            <span>Controller</span>
+                            <div class="tooltip">Maintains desired state</div>
+                        </div>
+                        <div class="component etcd">
+                            <div class="component-icon">💾</div>
+                            <span>etcd</span>
+                            <div class="tooltip">Cluster database</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="connection-arrow">
+                    <svg viewBox="0 0 50 100">
+                        <path d="M 25,0 L 25,90 M 15,80 L 25,95 L 35,80" fill="none" stroke="#326ce5" stroke-width="3"/>
+                    </svg>
+                </div>
+
+                <div class="worker-nodes">
+                    <h4>Worker Nodes (The Muscles)</h4>
+                    <div class="nodes-container">
+                        <div class="worker-node" id="node1">
+                            <div class="node-header">
+                                <span class="node-status online"></span>
+                                <span>Node 1</span>
+                            </div>
+                            <div class="pods-container">
+                                <div class="pod running">
+                                    <span class="pod-icon">📦</span>
+                                    <span>Pod 1</span>
+                                </div>
+                                <div class="pod running">
+                                    <span class="pod-icon">📦</span>
+                                    <span>Pod 2</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="worker-node" id="node2">
+                            <div class="node-header">
+                                <span class="node-status online"></span>
+                                <span>Node 2</span>
+                            </div>
+                            <div class="pods-container">
+                                <div class="pod running">
+                                    <span class="pod-icon">📦</span>
+                                    <span>Pod 3</span>
+                                </div>
+                                <div class="pod running">
+                                    <span class="pod-icon">📦</span>
+                                    <span>Pod 4</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="worker-node" id="node3">
+                            <div class="node-header">
+                                <span class="node-status online"></span>
+                                <span>Node 3</span>
+                            </div>
+                            <div class="pods-container">
+                                <div class="pod running">
+                                    <span class="pod-icon">📦</span>
+                                    <span>Pod 5</span>
+                                </div>
+                                <div class="pod pending" id="pendingPod">
+                                    <span class="pod-icon">📦</span>
+                                    <span>Pod 6</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Self-Healing Demo -->
+        <div class="self-healing-demo">
+            <h3>🔧 Self-Healing in Action</h3>
+            <div class="healing-visualization">
+                <div class="deployment-status">
+                    <div class="status-header">
+                        <span>Deployment: quickbites-api</span>
+                        <span class="replicas">Replicas: <span id="replicaCount">5</span>/5</span>
+                    </div>
+                    <div class="pods-grid" id="podsGrid">
+                        <div class="pod-box running" data-pod="1">
+                            <div class="pod-visual">📦</div>
+                            <span>Pod 1</span>
+                            <span class="pod-status">Running</span>
+                        </div>
+                        <div class="pod-box running" data-pod="2">
+                            <div class="pod-visual">📦</div>
+                            <span>Pod 2</span>
+                            <span class="pod-status">Running</span>
+                        </div>
+                        <div class="pod-box running" data-pod="3">
+                            <div class="pod-visual">📦</div>
+                            <span>Pod 3</span>
+                            <span class="pod-status">Running</span>
+                        </div>
+                        <div class="pod-box running" data-pod="4">
+                            <div class="pod-visual">📦</div>
+                            <span>Pod 4</span>
+                            <span class="pod-status">Running</span>
+                        </div>
+                        <div class="pod-box running" data-pod="5">
+                            <div class="pod-visual">📦</div>
+                            <span>Pod 5</span>
+                            <span class="pod-status">Running</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="controller-log" id="controllerLog">
+                    <div class="log-entry">
+                        <span class="log-time">00:00</span>
+                        <span class="log-message">All pods running. Cluster healthy. ✅</span>
+                    </div>
+                </div>
+            </div>
+            <div class="healing-controls">
+                <button class="demo-button crash-btn" id="crashPod">
+                    <span>💥 Crash a Pod</span>
+                </button>
+                <button class="demo-button reset-btn" id="resetPods">
+                    <span>🔄 Reset</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Auto-Scaling Demo -->
+        <div class="autoscaling-demo">
+            <h3>📈 Auto-Scaling Demo</h3>
+            <div class="scaling-visualization">
+                <div class="traffic-meter">
+                    <h4>Incoming Traffic</h4>
+                    <div class="meter">
+                        <div class="meter-fill" id="trafficMeter"></div>
+                        <div class="meter-markers">
+                            <span>Low</span>
+                            <span>Medium</span>
+                            <span>High</span>
+                            <span>Peak</span>
+                        </div>
+                    </div>
+                    <div class="traffic-value"><span id="trafficValue">100</span> req/s</div>
+                </div>
+                <div class="scaling-pods">
+                    <h4>Active Pods</h4>
+                    <div class="scaling-pods-container" id="scalingPods">
+                        <div class="scale-pod active">📦</div>
+                        <div class="scale-pod active">📦</div>
+                        <div class="scale-pod active">📦</div>
+                        <div class="scale-pod">📦</div>
+                        <div class="scale-pod">📦</div>
+                        <div class="scale-pod">📦</div>
+                        <div class="scale-pod">📦</div>
+                        <div class="scale-pod">📦</div>
+                        <div class="scale-pod">📦</div>
+                        <div class="scale-pod">📦</div>
+                    </div>
+                    <div class="pod-count">Active: <span id="activePodCount">3</span>/10</div>
+                </div>
+                <div class="hpa-status">
+                    <h4>HPA Status</h4>
+                    <div class="hpa-info">
+                        <div class="hpa-row">
+                            <span>CPU Usage:</span>
+                            <span id="cpuUsage">35%</span>
+                        </div>
+                        <div class="hpa-row">
+                            <span>Target:</span>
+                            <span>70%</span>
+                        </div>
+                        <div class="hpa-row">
+                            <span>Action:</span>
+                            <span id="hpaAction" class="stable">Stable</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="scaling-controls">
+                <input type="range" id="trafficSlider" min="0" max="100" value="20">
+                <span>Drag to simulate traffic changes</span>
+            </div>
+        </div>
+
+        <!-- Companies Using K8s -->
+        <div class="k8s-companies">
+            <h3>Companies Running on Kubernetes</h3>
+            <div class="companies-grid">
+                <div class="k8s-company">
+                    <div class="company-icon spotify">🎵</div>
+                    <span>Spotify</span>
+                    <p>1,800+ microservices</p>
+                </div>
+                <div class="k8s-company">
+                    <div class="company-icon pinterest">📌</div>
+                    <span>Pinterest</span>
+                    <p>300M+ monthly users</p>
+                </div>
+                <div class="k8s-company">
+                    <div class="company-icon nyt">📰</div>
+                    <span>NY Times</span>
+                    <p>Global news delivery</p>
+                </div>
+                <div class="k8s-company">
+                    <div class="company-icon reddit">🔴</div>
+                    <span>Reddit</span>
+                    <p>Millions of communities</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Summary Section -->
+    <section id="summary" class="section summary-section">
+        <div class="section-header">
+            <span class="section-number">05</span>
+            <h2 class="section-title">Summary</h2>
+            <p class="section-subtitle">Everything connected</p>
+        </div>
+
+        <div class="summary-diagram">
+            <div class="summary-flow">
+                <div class="summary-item">
+                    <div class="summary-icon">🌐</div>
+                    <h4>Web Server</h4>
+                    <p>Serves web pages to users</p>
+                </div>
+                <div class="flow-arrow">→</div>
+                <div class="summary-item">
+                    <div class="summary-icon nginx-icon">N</div>
+                    <h4>NGINX</h4>
+                    <p>High-performance web server</p>
+                </div>
+                <div class="flow-arrow">→</div>
+                <div class="summary-item">
+                    <div class="summary-icon">🔄</div>
+                    <h4>Event Loop</h4>
+                    <p>Handles concurrent requests</p>
+                </div>
+                <div class="flow-arrow">→</div>
+                <div class="summary-item">
+                    <div class="summary-icon k8s-icon">☸️</div>
+                    <h4>Kubernetes</h4>
+                    <p>Orchestrates at scale</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="comparison-table">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Concept</th>
+                        <th>What It Does</th>
+                        <th>Analogy</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><span class="badge">Web Server</span></td>
+                        <td>Serves web pages</td>
+                        <td>🍽️ Waiter in restaurant</td>
+                    </tr>
+                    <tr>
+                        <td><span class="badge nginx">NGINX</span></td>
+                        <td>Fast web server + proxy</td>
+                        <td>⚡ Super-fast waiter</td>
+                    </tr>
+                    <tr>
+                        <td><span class="badge eventloop">Event Loop</span></td>
+                        <td>Handles many requests</td>
+                        <td>👨‍🍳 Multi-tasking chef</td>
+                    </tr>
+                    <tr>
+                        <td><span class="badge k8s">Kubernetes</span></td>
+                        <td>Manages containers</td>
+                        <td>👔 Restaurant manager</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <span class="logo-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+                    </svg>
+                </span>
+                <span>ServerFlow</span>
+            </div>
+            <p>Built for learning web infrastructure concepts</p>
+            <div class="footer-links">
+                <a href="#webserver">Web Server</a>
+                <a href="#nginx">NGINX</a>
+                <a href="#eventloop">Event Loop</a>
+                <a href="#kubernetes">Kubernetes</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
